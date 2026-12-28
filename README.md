@@ -4,12 +4,6 @@
 
 ## Student Information
 
-Full Name: YOUR FULL NAME
-
-Student ID: YOUR STUDENT ID
-
-Course: DCIT 201
-
 GitHub Repository: LINK TO YOUR REPOSITORY
 
 ## Question 1: Encapsulation
@@ -170,3 +164,209 @@ SmartPhone parent class: ElectronicItem
 ```bash
 php index.php
 ```
+
+## Question 3: Polymorphism
+
+### Description
+
+This program demonstrates polymorphism using a checkout payment system.
+
+The system supports four payment methods: MobileMoney, CardPayment,
+CashPayment and BankTransfer.
+
+All four classes implement the PaymentMethod interface, which requires
+them to provide getName() and getFee() methods.
+
+The checkout() function processes different payment objects using
+the same code without checking their individual classes.
+
+### How to Run
+
+1. Open the project in VS Code.
+2. Open the terminal.
+3. Navigate to the q3-polymorphism folder using:
+
+```bash
+cd q3-polymorphism
+```
+
+4. Run the program using:
+
+```bash
+php index.php
+```
+
+### Program Output
+
+```text
+CHECKOUT PAYMENT TESTS
+Amount: GHS 200.00 | Method: Mobile Money (MTN) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 5678 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash Payment | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total Fees: GHS 10.50
+
+INVALID MOBILE MONEY TEST
+Phone number must contain 10 digits starting with 0.
+```
+
+### Explanation of Polymorphism
+
+Polymorphism allows different objects to respond to the same method
+call in different ways.
+
+In this program, the MobileMoney, CardPayment, CashPayment and
+BankTransfer classes all implement the PaymentMethod interface.
+
+Each class provides its own implementation of the getName() and
+getFee() methods.
+
+The checkout() function accepts a PaymentMethod object and calls
+these methods without checking which specific class the object
+belongs to.
+
+PHP automatically executes the methods belonging to the actual
+object passed to checkout().
+
+For example, MobileMoney calculates a fee of 1%, while CardPayment
+calculates 2.5%. CashPayment charges no fee, and BankTransfer
+charges a fixed fee of GHS 3.50.
+
+Therefore, checkout() produces different results for different
+payment objects even though its code remains unchanged.
+
+### Adding a New Payment Method
+
+To support a new payment method such as a gift voucher, I would
+create a new class called GiftVoucher that implements the
+PaymentMethod interface.
+
+The GiftVoucher class would provide its own getName() and
+getFee() methods to define how the payment method works.
+
+I would also create a GiftVoucher object and add it to the
+payments array for testing.
+
+I would not need to modify the existing PaymentMethod interface,
+the checkout() function or the other payment classes.
+
+This demonstrates how polymorphism makes a program easier to
+extend without changing existing functionality.
+
+## Question 4: Abstraction
+
+### Description
+
+This program demonstrates abstraction using a report exporting system
+that generates student lab scores in CSV and Markdown formats.
+
+The program uses an Exportable interface, an abstract class called
+ReportExporter, and a trait called Timestampable.
+
+The CsvExporter and MarkdownExporter classes inherit from
+ReportExporter and provide their own methods for formatting
+headers and rows.
+
+Both exporters follow the same process of generating a header,
+formatting student records and adding a footer containing the
+number of records and the generation date.
+
+### How to Run
+
+1. Open the project in VS Code.
+2. Open the terminal.
+3. Navigate to the q4-abstraction folder using:
+
+```bash
+cd q4-abstraction
+```
+
+4. Run the program:
+
+```bash
+php index.php
+```
+
+5. The program displays both reports and saves them in the
+   output folder.
+
+### Program Output
+
+```text
+CSV REPORT
+Student ID,Course,Score
+22457084,DCIT 201,85
+12345678,DCIT 201,76
+87654321,DCIT 201,68
+Records: 3 | Generated on 2026-12-28
+
+
+MARKDOWN REPORT
+# DCIT 201 Lab Scores
+
+| Student ID | Course | Score |
+| --- | --- | --- |
+| 22457084 | DCIT 201 | 85 |
+| 12345678 | DCIT 201 | 76 |
+| 87654321 | DCIT 201 | 68 |
+Records: 3 | Generated on 2026-12-28
+
+
+SAVING REPORTS
+output/lab_scores.csv
+output/lab_scores.md
+
+ABSTRACT CLASS TEST
+Cannot instantiate abstract class ReportExporter
+```
+
+### Why export() Is Final and formatHeader() and formatRow() Are Abstract
+
+The export() method is declared final because it controls the
+common report generation process that all exporters must follow.
+
+It ensures that every exporter creates a header, processes the
+data rows and adds a footer in the same order.
+
+Declaring export() as final prevents subclasses from overriding
+or changing this process.
+
+The formatHeader() and formatRow() methods are declared abstract
+because different report formats require different implementations.
+
+For example, CsvExporter separates values using commas, while
+MarkdownExporter formats the information as a Markdown table.
+
+This allows the exporters to share the same overall process
+while using different formatting methods.
+
+### Difference Between Interface, Abstract Class and Trait
+
+#### Interface
+
+The Exportable interface defines the methods that every exporter
+must provide.
+
+These methods are export() and getFileExtension().
+
+The interface establishes a common contract that different
+exporters must follow.
+
+#### Abstract Class
+
+The ReportExporter abstract class provides shared functionality
+for the different report exporters.
+
+It stores the report title and date and provides the common
+export() and formatFooter() methods.
+
+It also declares the abstract methods formatHeader() and
+formatRow(), which subclasses must implement.
+
+The abstract class cannot be instantiated directly.
+
+#### Trait
+
+The Timestampable trait provides a reusable stamp() method
+that generates
