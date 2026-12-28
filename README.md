@@ -99,3 +99,74 @@ The addScore() method checks the course code, score range,
 and duplicates before storing a score.
 
 This ensures that only valid scores are added to the record.
+
+## Question 2: Inheritance
+
+### Testing the Final Method
+
+I attempted to override the getSku() method in the FoodItem class.
+
+The program produced the following error:
+
+```text
+Fatal error: Cannot override final method Product::getSku()
+```
+
+### Explanation
+
+The getSku() method is declared final in the Product class.
+
+In PHP, a final method can be inherited and called by child
+classes, but it cannot be overridden.
+
+Therefore, FoodItem cannot provide a different implementation
+of getSku().
+
+### Protected and Private Properties
+
+The SmartPhone class can access $this->name because
+the name property is declared protected in the Product class.
+
+Protected properties are accessible within the class
+that declares them and its subclasses.
+
+However, SmartPhone cannot directly access $this->sku
+because sku is declared private in Product.
+
+Private properties are only directly accessible within
+the class where they are declared.
+
+SmartPhone can retrieve the SKU using the inherited
+public getSku() method.
+
+### Program Output
+
+```text
+PRODUCT SUMMARIES
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expiry: 2026-01-10
+Chocolate Biscuits (FD-002) - GHS 25.00 | Expiry: 2027-06-15
+Bluetooth Speaker (EL-001) - GHS 250.00 | Warranty: 12 months
+Samsung Galaxy (PH-001) - GHS 2,500.00 | Warranty: 24 months | Storage: 128GB
+
+FOOD EXPIRY TESTS
+Rice expired? bool(true)
+Biscuits expired? bool(false)
+
+SMARTPHONE DISCOUNT
+Before discount: Samsung Galaxy (PH-001) - GHS 2,500.00 | Warranty: 24 months | Storage: 128GB
+After discount: Samsung Galaxy (PH-001) - GHS 2,250.00 | Warranty: 24 months | Storage: 128GB
+
+INHERITANCE TESTS
+Is SmartPhone a Product? bool(true)
+SmartPhone parent class: ElectronicItem
+```
+### How to Run
+
+1. Open the project in VS Code.
+2. Open the terminal.
+3. Navigate to the q2-inheritance folder.
+4. Run:
+
+```bash
+php index.php
+```
