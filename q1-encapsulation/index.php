@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+// Name: AMA AWUKU-ASABRE
+// Student ID: 22457084
+// Question 1: Encapsulation
+
 class StudentRecord
 {
     private array $scores = [];

@@ -4,6 +4,11 @@
 
 ## Student Information
 
+Full Name: AMA AWUKU-ASABRE
+
+Student ID: 22457084
+
+Course: DCIT 201
 GitHub Repository: LINK TO YOUR REPOSITORY
 
 ## Question 1: Encapsulation
