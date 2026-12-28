@@ -9,7 +9,7 @@ Full Name: AMA AWUKU-ASABRE
 Student ID: 22457084
 
 Course: DCIT 201
-GitHub Repository: LINK TO YOUR REPOSITORY
+GitHub Repository: https://github.com/Ama-33/dcit201-assignment2-php-22457084
 
 ## Question 1: Encapsulation
 
